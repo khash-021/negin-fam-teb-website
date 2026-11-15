@@ -9,6 +9,9 @@ import { phoneLinks, emailLink } from "@/data/contact";
 
 const PHONE_DIGITS_PATTERN = /^[0-9۰-۹]{8,}$/;
 
+// Flip to true to bring the contact form back once it's wired to send emails.
+const CONTACT_FORM_ENABLED = false;
+
 type FormValues = {
   name: string;
   phone: string;
@@ -182,6 +185,7 @@ export default function ContactPage() {
                 </dl>
               </div>
 
+              {CONTACT_FORM_ENABLED && (
               <div className="rounded-xl border border-surface-border bg-surface-800 p-6 shadow-card sm:p-8">
                 {status === "success" ? (
                   <div className="flex flex-col items-start gap-4 py-4 text-start">
@@ -316,6 +320,7 @@ export default function ContactPage() {
                   </form>
                 )}
               </div>
+              )}
             </div>
           </Container>
         </section>
